@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PHANTOM BLOG｜怪盗日志</title>
+<meta name="claude:search" content="Persona 5 (P5R) 风格的个人博客首页：黑红白三色、斜切色块、拼贴字母标题、旋转射线与面具，点击会触发 ALL-OUT ATTACK 全屏爆破动画。页面内容是占位的，重点是花哨的视觉与动效。类似女神异闻录 5 的菜单界面。">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--red:#e60012;--paper:#f4f0e6;--gold:#ffd400;--d:"Anton","Impact","Noto Sans SC",sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--ink);color:var(--paper);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-weight:900;overflow-x:hidden}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* 开场擦除 */
+.wipe{position:fixed;inset:0;z-index:100;pointer-events:none;display:grid;place-items:center;animation:wipeOut 1.7s cubic-bezier(.8,0,.2,1) forwards}
+.wipe::before,.wipe::after{content:"";position:absolute;inset:-10%;background:var(--red);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);z-index:-1}
+.wipe::after{background:var(--ink);inset:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translateX(-100%) skewX(-18deg);animation:wipeBar 1.7s cubic-bezier(.8,0,.2,1) forwards}
+.wipe b{font-family:var(--d);font-size:clamp(40px,11vw,150px);letter-spacing:.04em;transform:rotate(-5deg)}
+@keyframes wipeOut{0%,55%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%);visibility:hidden}}
+@keyframes wipeBar{0%{transform:translateX(0) skewX(0)}50%{transform:translateX(0) skewX(0)}100%{transform:translateX(100%) skewX(-18deg)}}
+
+/* 顶栏 */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 5vw 10px;background:linear-gradient(var(--ink),transparent)}
+.logo{font-family:var(--d);font-size:24px;letter-spacing:.06em}.logo i{color:var(--red);font-style:normal}
+.top nav{display:flex;gap:10px}
+.top a{color:var(--ink);background:var(--paper);text-decoration:none;font-family:var(--d);letter-spacing:.1em;padding:.2em .9em;transform:skewX(-14deg);transition:.15s}
+.top a:hover{background:var(--red);color:var(--paper);transform:skewX(-14deg) translateY(-3px)}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;padding:100px 5vw 50px;overflow:hidden}
+.cut{position:absolute;inset:0;background:var(--paper);clip-path:polygon(56% 0,100% 0,100% 100%,34% 100%)}
+.cut.r{background:var(--red);clip-path:polygon(60% 0,100% 0,100% 100%,38% 100%)}
+.rays{position:absolute;right:-25vmin;top:50%;width:120vmin;height:120vmin;translate:0 -50%;background:repeating-conic-gradient(var(--ink) 0 7deg,transparent 7deg 14deg);opacity:.55;-webkit-mask-image:radial-gradient(circle,#000 15%,transparent 68%);mask-image:radial-gradient(circle,#000 15%,transparent 68%);animation:spin 50s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.hero__txt{position:relative;z-index:3}
+.tag{display:inline-block;background:var(--paper);color:var(--ink);padding:.15em 1em;margin-bottom:18px;transform:skewX(-14deg) rotate(-2deg);box-shadow:5px 5px 0 var(--red)}
+h1{font-family:var(--d);font-weight:400;font-size:clamp(40px,9vw,150px);line-height:1.12;cursor:pointer}
+.w{display:flex;flex-wrap:nowrap;gap:.05em;margin-bottom:.12em}
+.t{display:inline-block;padding:0 .1em;line-height:1.08;transform:rotate(var(--r)) translateY(var(--y));animation:jit 4.5s steps(1) infinite;animation-delay:var(--dl);transition:transform .15s}
+.t:hover{transform:rotate(calc(var(--r)*-2)) scale(1.14);position:relative;z-index:2}
+.t0{background:var(--ink);color:var(--paper);box-shadow:0 0 0 3px var(--paper)}
+.t1{background:var(--red);color:var(--paper);box-shadow:0 0 0 3px var(--ink)}
+.t2{background:var(--paper);color:var(--ink);box-shadow:0 0 0 3px var(--red)}
+@keyframes jit{0%,90%,100%{translate:0}92%{translate:-4px 3px}95%{translate:5px -3px}97%{translate:-2px 1px}}
+.cn{display:inline-block;margin:14px 0 28px;font-size:clamp(20px,3.6vw,44px);background:var(--paper);color:var(--ink);padding:.1em .6em;transform:skewX(-12deg) rotate(-2deg);box-shadow:-6px 6px 0 var(--ink),-6px 6px 0 3px var(--paper)}
+.cn em{color:var(--red);font-style:normal}
+.btn{display:block;font-family:var(--d);font-weight:400;font-size:24px;letter-spacing:.1em;background:var(--red);border:3px solid var(--paper);padding:.45em 1.6em;transform:skewX(-14deg);cursor:pointer;box-shadow:7px 7px 0 var(--paper);transition:.12s}
+.btn:hover{transform:skewX(-14deg) translate(-3px,-3px);box-shadow:11px 11px 0 var(--gold)}
+.btn:active{transform:skewX(-14deg) translate(4px,4px);box-shadow:2px 2px 0 var(--paper)}
+.mask{position:relative;z-index:3;display:grid;place-items:center;--mx:0;--my:0}
+.mask svg{width:min(100%,560px);filter:drop-shadow(10px 12px 0 var(--ink));transform:perspective(900px) rotateY(calc(var(--mx)*16deg)) rotateX(calc(var(--my)*-12deg)) rotate(-6deg);transition:transform .12s;cursor:pointer;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+
+/* 斜带 */
+.belt{position:relative;height:320px;overflow:hidden;margin:-30px 0;z-index:4}
+.rib{position:absolute;left:-10%;width:120%;overflow:hidden;white-space:nowrap;font-family:var(--d);font-size:clamp(36px,7vw,88px);border-block:4px solid var(--ink)}
+.r1{top:70px;background:var(--red);transform:rotate(-4deg)}
+.r2{top:160px;background:var(--paper);color:var(--ink);transform:rotate(3deg);border-color:var(--red)}
+.rib p{display:flex;width:max-content;animation:mq 24s linear infinite}
+.r2 p{animation-direction:reverse;animation-duration:30s}
+.rib em{font-style:normal;color:var(--gold);padding:0 .3em}.r2 em{color:var(--red)}
+@keyframes mq{to{translate:-50% 0}}
+
+/* 菜单 */
+.menu{position:relative;z-index:3;padding:calc(90px + 6vw) 5vw calc(90px + 6vw);display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:5vw;align-items:center;background:var(--paper);color:var(--ink);clip-path:polygon(0 6vw,100% 0,100% calc(100% - 6vw),0 100%)}
+.mi{display:block;width:100%;text-align:left;border:0;cursor:pointer;background:var(--ink);color:var(--paper);padding:.3em 1em;margin-bottom:16px;font-size:clamp(26px,4.4vw,44px);transform:skewX(-14deg) translateX(calc(var(--i)*14px));transition:.18s}
+.mi span{display:inline-block;transform:skewX(14deg)}
+.mi small{font-family:var(--d);font-weight:400;font-size:.5em;margin-left:.9em;letter-spacing:.12em;opacity:.65}
+.mi[aria-pressed=true]{background:var(--red);transform:skewX(-14deg) translateX(calc(var(--i)*14px - 28px)) scale(1.07);box-shadow:9px 9px 0 var(--gold),9px 9px 0 4px var(--ink)}
+.mp{position:relative;min-height:360px;background:var(--ink);color:var(--paper);padding:48px 8% 48px 12%;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.mp.slash{animation:slash .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes slash{from{clip-path:polygon(44% 0,46% 0,40% 100%,38% 100%)}}
+.mb{position:relative;z-index:1;font-family:var(--d);font-weight:400;font-size:clamp(64px,11vw,160px);line-height:.95;color:transparent;-webkit-text-stroke:3px var(--paper)}
+.md{position:relative;z-index:1;font-size:clamp(18px,2.4vw,28px);margin-top:12px;background:var(--red);align-self:flex-start;padding:.1em .6em;transform:skewX(-12deg)}
+.ms{position:absolute;right:-4%;top:-12%;font-family:var(--d);font-weight:400;font-style:normal;font-size:clamp(100px,24vw,330px);color:var(--red);opacity:.9;rotate:12deg;line-height:1;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{scale:1.12;rotate:20deg}}
+
+/* 予告状 */
+.cardsec{min-height:100svh;display:grid;place-items:center;padding:120px 5vw;perspective:1000px}
+.card{border:0;background:none;cursor:pointer;width:min(540px,90vw);filter:drop-shadow(14px 16px 0 var(--red));transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(-5deg);transition:transform .12s}
+.card__in{background:var(--paper);color:var(--ink);padding:56px 40px 44px;clip-path:polygon(0 4%,8% 0,20% 3%,35% 0,50% 2%,66% 0,80% 3%,92% 0,100% 4%,100% 96%,93% 100%,78% 97%,60% 100%,44% 98%,28% 100%,12% 97%,5% 100%,0 96%);text-align:left;position:relative;overflow:hidden}
+.card__in::before{content:"";position:absolute;right:-18%;top:-30%;width:70%;aspect-ratio:1;background:var(--red);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:spin 12s linear infinite}
+.card h2{position:relative;font-size:clamp(56px,14vw,96px);line-height:1;transform:rotate(-3deg)}
+.card p{position:relative;font-size:clamp(18px,3.8vw,26px);margin-top:14px;background:var(--ink);color:var(--paper);display:inline-block;padding:.1em .6em;transform:skewX(-12deg)}
+.card small{position:relative;display:block;margin-top:22px;font-family:var(--d);font-weight:400;font-size:20px;letter-spacing:.2em;color:var(--red)}
+
+/* 页脚 */
+.foot{position:relative;padding:40px 5vw 24px;font-family:var(--d);overflow:hidden}
+.wm{font-size:clamp(56px,16vw,260px);line-height:.95;color:transparent;-webkit-text-stroke:2px var(--red);white-space:nowrap;animation:wm 20s linear infinite alternate}
+@keyframes wm{to{translate:-12% 0}}
+.foot div{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-top:14px;letter-spacing:.1em;font-size:14px}
+.foot button{background:none;border:2px solid var(--paper);padding:.3em 1em;cursor:pointer;font-family:var(--d);letter-spacing:.12em}
+.foot button:hover{background:var(--paper);color:var(--ink)}
+
+/* ALL-OUT ATTACK */
+#burst{position:fixed;inset:0;z-index:90;pointer-events:none;visibility:hidden;overflow:hidden}
+#burst.on{visibility:visible;animation:bo 1.6s forwards}
+@keyframes bo{0%,78%{opacity:1}100%{opacity:0}}
+.sh{position:absolute;inset:0;animation:shin .4s cubic-bezier(.2,.9,.2,1) backwards;animation-delay:var(--dl)}
+@keyframes shin{from{transform:scale(0)}}
+.bt{position:absolute;left:50%;top:50%;font-family:var(--d);font-size:clamp(46px,13vw,190px);line-height:1.1;text-align:center;transform:translate(-50%,-50%) rotate(-8deg);animation:slam .45s .3s cubic-bezier(.2,2,.4,1) backwards;white-space:nowrap}
+.bt span{display:block;background:var(--ink);color:var(--paper);padding:0 .25em;box-shadow:10px 10px 0 var(--red)}
+.bt span+span{background:var(--paper);color:var(--red);margin:.1em 0 0 1.2em;box-shadow:10px 10px 0 var(--ink)}
+@keyframes slam{from{scale:4;opacity:0}}
+body.shake{animation:shake .4s}
+@keyframes shake{20%{translate:-12px 6px}40%{translate:10px -8px}60%{translate:-8px -4px}80%{translate:6px 6px}}
+
+/* BGM 播放器 */
+.bgm{position:fixed;right:4vw;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.bgm__t{font-family:var(--d);font-weight:400;font-size:18px;letter-spacing:.14em;background:var(--red);border:3px solid var(--paper);padding:.4em 1.1em;cursor:pointer;transform:skewX(-14deg);box-shadow:6px 6px 0 var(--ink),6px 6px 0 3px var(--paper);transition:.12s}
+.bgm__t:hover{transform:skewX(-14deg) translate(-2px,-2px)}
+.bgm__t>span{display:flex;align-items:center;gap:10px;transform:skewX(14deg)}
+.bgm__eq{display:inline-flex;gap:3px;align-items:flex-end;height:16px}
+.bgm__eq i{width:4px;height:30%;background:var(--paper);animation:eq .7s ease-in-out infinite alternate;animation-play-state:paused}
+.bgm__eq i:nth-child(2){animation-delay:-.25s}.bgm__eq i:nth-child(3){animation-delay:-.5s}.bgm__eq i:nth-child(4){animation-delay:-.15s}
+.bgm.on .bgm__eq i{animation-play-state:running}
+@keyframes eq{to{height:100%}}
+.bgm__p{width:min(340px,88vw);background:var(--ink);border:3px solid var(--paper);padding:16px 18px 14px;box-shadow:9px 9px 0 var(--red);animation:slash .4s cubic-bezier(.2,.9,.2,1)}
+.bgm__cap{display:inline-block;font-family:var(--d);font-weight:400;letter-spacing:.16em;background:var(--red);padding:.1em .8em;transform:skewX(-14deg)}
+.bgm__tr{display:grid;gap:8px;margin:14px 0}
+.bgm__tr button{text-align:left;background:var(--paper);color:var(--ink);border:0;padding:.35em .9em;cursor:pointer;transform:skewX(-12deg);font-size:16px}
+.bgm__tr button[aria-pressed=true]{background:var(--gold);box-shadow:5px 5px 0 var(--red)}
+.bgm__ctl{display:flex;gap:12px;align-items:center}
+.bgm__ctl>button{flex:none;width:48px;height:48px;background:var(--red);border:3px solid var(--paper);cursor:pointer;font-size:18px;transform:skewX(-12deg)}
+.bgm__ctl>div{flex:1;min-width:0}
+.bgm__ctl input{width:100%;accent-color:var(--red)}
+.bgm__tm{display:flex;justify-content:space-between;font-family:var(--d);font-weight:400;font-size:13px;letter-spacing:.1em;opacity:.8}
+.bgm__st{min-height:1.2em;margin-top:8px;font-size:13px;color:var(--gold)}
+.bgm__p a{color:var(--paper);font-size:13px}
+.paused *{animation-play-state:paused!important}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:110px}
+  h1{font-size:clamp(40px,15vw,100px)}
+  .cut{clip-path:polygon(0 62%,100% 48%,100% 100%,0 100%)}.cut.r{clip-path:polygon(0 66%,100% 52%,100% 100%,0 100%)}
+  .menu{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.wipe{display:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="wipe" aria-hidden="true"><b>TAKE YOUR TIME</b></div>
+<div id="burst" aria-hidden="true"></div>
+
+<header class="top">
+  <b class="logo">PHANTOM<i>✦</i></b>
+  <nav aria-label="主导航"><a href="#menu">MENU</a><a href="#card">CARD</a></nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="cut"></div><div class="cut r"></div><div class="rays"></div>
+    <div class="hero__txt">
+      <span class="tag">怪盗团据点 No.05</span>
+      <h1 id="h1">PHANTOM BLOG</h1>
+      <p class="cn">偷走你的<em>无聊时间</em></p>
+      <button class="btn" id="go" type="button">ALL-OUT ATTACK</button>
+    </div>
+    <div class="mask" id="mask">
+      <svg viewBox="0 0 400 250" role="img" aria-label="怪盗面具，点击触发全屏特效" id="mk">
+        <path d="M200 86 C 170 58 122 44 78 54 L 14 24 L 48 96 C 60 144 92 188 138 212 L 164 226 C 184 232 196 214 200 180 C 204 214 216 232 236 226 L 262 212 C 308 188 340 144 352 96 L 386 24 L 322 54 C 278 44 230 58 200 86 Z" fill="#f4f0e6" stroke="#0a0a0a" stroke-width="10" stroke-linejoin="round"/>
+        <path d="M92 116 C 112 104 144 106 168 122 L 154 152 C 134 140 112 140 98 150 Z" fill="#0a0a0a"/>
+        <path d="M308 116 C 288 104 256 106 232 122 L 246 152 C 266 140 288 140 302 150 Z" fill="#0a0a0a"/>
+        <path d="M66 160 L88 138 L96 148 L74 172 Z M334 160 L312 138 L304 148 L326 172 Z" fill="#0a0a0a"/>
+        <circle cx="122" cy="124" r="5" fill="#f4f0e6"/><circle cx="278" cy="124" r="5" fill="#f4f0e6"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="belt" aria-hidden="true">
+    <div class="rib r1"><p id="m1"></p></div>
+    <div class="rib r2"><p id="m2"></p></div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div id="ml" role="group" aria-label="菜单"></div>
+    <div class="mp" id="mp" aria-live="polite">
+      <i class="ms" id="ms" aria-hidden="true"></i>
+      <div class="mb" id="mb"></div>
+      <p class="md" id="md"></p>
+    </div>
+  </section>
+
+  <section class="cardsec" id="card">
+    <button class="card" id="cd" type="button" aria-label="予告状，点击触发特效">
+      <div class="card__in">
+        <h2>予告状</h2>
+        <p>今晚，我们将偷走你的心。</p>
+        <small>PHANTOM THIEVES</small>
+      </div>
+    </button>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wm" aria-hidden="true">TAKE YOUR TIME ✦ TAKE YOUR TIME</div>
+  <div><span>© 2026 PHANTOM BLOG ✦ 粉丝向致敬，与 ATLUS / SEGA 无关</span><button id="ps" type="button" aria-pressed="false">暂停动效</button></div>
+</footer>
+
+<div class="bgm" id="bgm">
+  <section class="bgm__p" id="bp" hidden aria-label="P5 主题曲播放器">
+    <b class="bgm__cap">P5 SOUNDTRACK</b>
+    <div class="bgm__tr" id="bt" role="group" aria-label="曲目"></div>
+    <div class="bgm__ctl">
+      <button id="bpl" type="button" aria-label="播放">▶</button>
+      <div><input id="bs" type="range" min="0" max="1000" value="0" disabled aria-label="播放进度"><div class="bgm__tm"><span id="bc">0:00</span><span id="bd">0:00</span></div></div>
+    </div>
+    <p class="bgm__st" id="bst" role="status" aria-live="polite"></p>
+    <a id="bl" target="_blank" rel="noopener noreferrer">在网易云音乐打开 ↗</a>
+  </section>
+  <button class="bgm__t" id="bto" type="button" aria-expanded="false" aria-controls="bp"><span><span class="bgm__eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BGM</span></button>
+  <audio id="au" preload="none"></audio>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,R=(a,b)=>a+Math.random()*(b-a);
+let paused=false;
+
+/* 拼贴字母标题 */
+const h1=$('#h1'),WORDS=['PHANTOM','BLOG'];
+function ransom(){
+  h1.textContent='';h1.setAttribute('aria-label',WORDS.join(' '));
+  WORDS.forEach(w=>{const r=document.createElement('span');r.className='w';r.setAttribute('aria-hidden','true');
+    [...w].forEach(c=>{const t=document.createElement('span');t.className='t t'+(Math.random()*3|0);t.textContent=c;
+      t.style.cssText=`--r:${R(-7,7).toFixed(1)}deg;--y:${R(-8,8).toFixed(0)}px;--dl:${R(-5,0).toFixed(1)}s`;r.append(t)});
+    h1.append(r)});
+}
+ransom();h1.addEventListener('click',ransom);
+
+/* 斜带跑马灯 */
+const fill=(el,txt)=>{const h=(txt+'<em>✦</em>').repeat(6);el.innerHTML=h+h};
+fill($('#m1'),'TAKE YOUR TIME ');fill($('#m2'),'STEAL YOUR HEART ');
+
+/* 菜单 */
+const M=[['道具','ITEM','把喜欢的东西，全部偷走','STEAL'],['技能','SKILL','花里胡哨，也是一种天赋','FLASHY'],['装备','EQUIP','黑、红、白，三种颜色就够了','B/R/W'],['状态','STATUS','今日心情：不想上班','HP 99'],['设置','CONFIG','把音量，调到最大','MAX']];
+const ml=$('#ml'),mp=$('#mp');let cur=-1;
+M.forEach((m,i)=>{const b=document.createElement('button');b.type='button';b.className='mi';b.style.setProperty('--i',i);
+  b.innerHTML=`<span>${m[0]}<small>${m[1]}</small></span>`;
+  ['mouseenter','focus','click'].forEach(ev=>b.addEventListener(ev,()=>pick(i)));ml.append(b)});
+function pick(i){if(i===cur)return;cur=i;[...ml.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('#mb').textContent=M[i][1];$('#md').textContent=M[i][2];$('#ms').textContent=M[i][3];
+  mp.classList.remove('slash');void mp.offsetWidth;mp.classList.add('slash')}
+ml.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ml.children[(cur+(e.key==='ArrowDown'?1:-1)+M.length)%M.length].focus()}});
+pick(0);
+
+/* 倾斜：面具 & 予告状 */
+const hero=$('.hero'),mask=$('#mask');
+hero.addEventListener('pointermove',e=>{const r=mask.getBoundingClientRect();
+  mask.style.setProperty('--mx',Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1)).toFixed(2));
+  mask.style.setProperty('--my',Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1)).toFixed(2))});
+const cd=$('#cd');
+$('#card').addEventListener('pointermove',e=>{const r=cd.getBoundingClientRect();
+  cd.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*28).toFixed(1)+'deg');
+  cd.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*22).toFixed(1)+'deg')});
+
+/* ALL-OUT ATTACK */
+const bu=$('#burst');let busy=false;
+function burst(){
+  if(busy)return;busy=true;bu.innerHTML='';
+  const N=12,off=R(0,360),cols=['#e60012','#0a0a0a','#f4f0e6'];
+  for(let i=0;i<N;i++){
+    const a=(off+i*360/N)*Math.PI/180,b=(off+(i+1.05)*360/N)*Math.PI/180,s=document.createElement('div');
+    s.className='sh';s.style.cssText=`background:${cols[i%3]};clip-path:polygon(50% 50%,${50+Math.cos(a)*160}% ${50+Math.sin(a)*160}%,${50+Math.cos(b)*160}% ${50+Math.sin(b)*160}%);--dl:${(i*18)}ms`;bu.append(s)}
+  const t=document.createElement('div');t.className='bt';t.innerHTML='<span>ALL-OUT</span><span>ATTACK!</span>';bu.append(t);
+  bu.classList.add('on');document.body.classList.add('shake');
+  setTimeout(()=>document.body.classList.remove('shake'),420);
+  setTimeout(()=>{bu.classList.remove('on');busy=false},1600);
+}
+$('#go').addEventListener('click',burst);$('#mk').addEventListener('click',burst);cd.addEventListener('click',burst);
+
+/* 暂停 */
+$('#ps').addEventListener('click',e=>{paused=!paused;document.documentElement.classList.toggle('paused',paused);
+  e.currentTarget.setAttribute('aria-pressed',paused);e.currentTarget.textContent=paused?'恢复动效':'暂停动效'});
+
+/* BGM：网易云外链 */
+const TR=[{n:'Life Will Change',id:441489898}]; // 想加歌就在这里继续添加 {n:'歌名',id:网易云歌曲ID}
+const au=$('#au'),bgm=$('#bgm'),bp=$('#bp'),bs=$('#bs'),st=$('#bst'),pl=$('#bpl'),bt=$('#bt');let ti=0;
+const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+TR.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t.n;b.onclick=()=>load(i,true);bt.append(b)});
+function load(i,play){ti=i;const t=TR[i];au.src='https://music.163.com/song/media/outer/url?id='+t.id+'.mp3';$('#bl').href='https://music.163.com/#/song?id='+t.id;
+  [...bt.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));st.textContent='';bs.value=0;bs.disabled=true;$('#bc').textContent='0:00';$('#bd').textContent='0:00';if(play)go()}
+function go(){au.play().catch(()=>{st.textContent='无法播放：可能被网络或页面限制，请用下方链接去网易云收听。'})}
+pl.onclick=()=>au.paused?go():au.pause();
+$('#bto').onclick=e=>{const o=bp.hidden;bp.hidden=!o;e.currentTarget.setAttribute('aria-expanded',o)};
+au.onplay=au.onpause=()=>{bgm.classList.toggle('on',!au.paused);pl.textContent=au.paused?'▶':'❚❚';pl.setAttribute('aria-label',au.paused?'播放':'暂停')};
+au.onloadedmetadata=()=>{bs.disabled=false;$('#bd').textContent=fm(au.duration)};
+au.ontimeupdate=()=>{if(au.duration)bs.value=au.currentTime/au.duration*1000;$('#bc').textContent=fm(au.currentTime)};
+au.onerror=()=>{st.textContent='音频加载失败：可能被网络或页面限制，请用下方链接去网易云收听。'};
+au.onended=()=>load((ti+1)%TR.length,TR.length>1);
+bs.oninput=()=>{if(au.duration)au.currentTime=bs.value/1000*au.duration};
+load(0,false);
+
+/* 背景：飘浮星芒 + 鼠标星星尾迹 */
+const cv=$('#bg'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2);let W,H;const P=[],T=[];
+function rs(){W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;cx.setTransform(D,0,0,D,0,0)}
+addEventListener('resize',rs);rs();
+function star(x,y,r,a){cx.beginPath();for(let i=0;i<4;i++){const t=a+i*Math.PI/2,n=t+Math.PI/2;if(!i)cx.moveTo(x+Math.cos(t)*r,y+Math.sin(t)*r);cx.quadraticCurveTo(x,y,x+Math.cos(n)*r,y+Math.sin(n)*r)}cx.closePath();cx.fill()}
+for(let i=0;i<30;i++)P.push({x:R(0,W),y:R(0,H),r:R(8,50),a:R(0,6),v:R(.2,.9),w:R(-.02,.02),c:Math.random()<.65?'230,0,18':'244,240,230'});
+if(!RM)addEventListener('pointermove',e=>{if(!paused&&Math.random()<.6)T.push({x:e.clientX,y:e.clientY,r:R(6,16),a:R(0,3),l:1})},{passive:true});
+function frame(){
+  cx.clearRect(0,0,W,H);
+  for(const p of P){if(!paused&&!RM){p.y-=p.v;p.a+=p.w;if(p.y<-60){p.y=H+60;p.x=R(0,W)}}
+    cx.fillStyle=`rgba(${p.c},.14)`;star(p.x,p.y,p.r,p.a)}
+  for(let i=T.length-1;i>=0;i--){const t=T[i];if(!paused){t.l-=.03;t.a+=.08}
+    if(t.l<=0){T.splice(i,1);continue}
+    cx.fillStyle=`rgba(${i%2?'255,212,0':'230,0,18'},${t.l})`;star(t.x,t.y,t.r*t.l+2,t.a)}
+  if(!RM)requestAnimationFrame(frame)}
+frame();
+})();
+</script>
+</body>
+</html>
